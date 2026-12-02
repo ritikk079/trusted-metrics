@@ -1,0 +1,16 @@
+# Secrets and local files
+.env
+logs/
+data/real/
+SUMMARY.md
+
+# Rebuilt by: python export_dashboard.py
+results/daily_funnel_*.csv
+
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
