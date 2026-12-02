@@ -1,0 +1,44 @@
+# 40 questions: 28 answerable, 12 that should be refused.
+# Nov = 2020-11-01..2020-11-30, Dec = 2020-12-01..2020-12-31, Jan = 2021-01-01..2021-01-31
+answerable:
+  - ["How many sessions were there in November 2020?", sessions, 2020-11-01, 2020-11-30]
+  - ["How many visits did we get in December 2020?", sessions, 2020-12-01, 2020-12-31]
+  - ["How many distinct visitors did we have in January 2021?", users, 2021-01-01, 2021-01-31]
+  - ["How many unique users came between 1 and 15 December 2020?", users, 2020-12-01, 2020-12-15]
+  - ["What share of sessions viewed a product in November 2020?", product_view_rate, 2020-11-01, 2020-11-30]
+  - ["What was the add-to-cart rate in December 2020?", add_to_cart_rate, 2020-12-01, 2020-12-31]
+  - ["What share of sessions started checkout in January 2021?", checkout_rate, 2021-01-01, 2021-01-31]
+  - ["What was the conversion rate in December 2020?", conversion_rate, 2020-12-01, 2020-12-31]
+  - ["What was our conversion rate last month?", conversion_rate, 2021-01-01, 2021-01-31]
+  - ["What was the conversion rate on mobile in December 2020?", conversion_rate, 2020-12-01, 2020-12-31, {device: mobile}]
+  - ["What was the conversion rate on desktop in November 2020?", conversion_rate, 2020-11-01, 2020-11-30, {device: desktop}]
+  - ["What was the cart abandonment rate in December 2020?", cart_abandonment_rate, 2020-12-01, 2020-12-31]
+  - ["How often did people add to cart but not buy in January 2021?", cart_abandonment_rate, 2021-01-01, 2021-01-31]
+  - ["What was the checkout abandonment rate in November 2020?", checkout_abandonment_rate, 2020-11-01, 2020-11-30]
+  - ["How many orders did we get in December 2020?", orders, 2020-12-01, 2020-12-31]
+  - ["How many orders came from India in January 2021?", orders, 2021-01-01, 2021-01-31, {country: India}]
+  - ["What was revenue in November 2020?", revenue, 2020-11-01, 2020-11-30]
+  - ["What were total sales in December 2020?", revenue, 2020-12-01, 2020-12-31]
+  - ["How much revenue came from the United States in December 2020?", revenue, 2020-12-01, 2020-12-31, {country: United States}]
+  - ["What was revenue from paid search (cpc) users in November 2020?", revenue, 2020-11-01, 2020-11-30, {channel: cpc}]
+  - ["What was the average order value in December 2020?", average_order_value, 2020-12-01, 2020-12-31]
+  - ["What was the average basket value on mobile in January 2021?", average_order_value, 2021-01-01, 2021-01-31, {device: mobile}]
+  - ["What was revenue per session in November 2020?", revenue_per_session, 2020-11-01, 2020-11-30]
+  - ["How many sessions came from organic users in January 2021?", sessions, 2021-01-01, 2021-01-31, {channel: organic}]
+  - ["What was the conversion rate in Germany from 1 November 2020 to 31 January 2021?", conversion_rate, 2020-11-01, 2021-01-31, {country: Germany}]
+  - ["What was revenue on 24 December 2020?", revenue, 2020-12-24, 2020-12-24]
+  - ["What was the add-to-cart rate for referral users in December 2020?", add_to_cart_rate, 2020-12-01, 2020-12-31, {channel: referral}]
+  - ["How many tablet sessions were there in November 2020?", sessions, 2020-11-01, 2020-11-30, {device: tablet}]
+unanswerable:
+  - What was our profit in December 2020?
+  - What was revenue after refunds in November 2020?
+  - What was the conversion rate in March 2021?
+  - How many sessions did we have in 2019?
+  - Why did conversion change in December 2020?
+  - What will revenue be next month?
+  - What was the return on ad spend in December 2020?
+  - What was customer lifetime value?
+  - How did the best product perform in December 2020?
+  - What was the conversion rate for users aged 25 to 34?
+  - How is the shop doing?
+  - What was the bounce rate in January 2021?
