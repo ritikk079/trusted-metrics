@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trusted Metrics: where 1,000 visits go</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f1;--card:#fff;--ink:#17171a;--soft:#62626a;--line:#e4e2da;
+  --none:#dddbd3;--s1:#84b9f3;--s2:#338ced;--s3:#1b64be;--buy:#f47230;--ok:#008a17;--bad:#c9302f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111113;--card:#19191c;--ink:#efefef;--soft:#a2a2aa;--line:#2c2c31;
+  --none:#34343a;--s1:#1757ac;--s2:#338ced;--s3:#9dc8f7;--buy:#e76624;--ok:#0aac23;--bad:#eb6263}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif;padding:32px 20px 60px}
+main{max-width:1080px;margin:auto}
+h1{font:600 clamp(30px,5.4vw,58px)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.02em;max-width:16ch}
+h1 em{font-style:normal;color:var(--buy)}
+h2{font:600 23px/1.25 Georgia,serif;margin-bottom:4px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.sub{color:var(--soft);max-width:68ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0;margin:22px 0 8px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 15px;cursor:pointer;text-transform:capitalize}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
+#dots{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
+#dots i{aspect-ratio:1;border-radius:50%;background:var(--none);transition:background .45s}
+.key{list-style:none;padding:0}
+.key li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:default}
+.key b{font-variant-numeric:tabular-nums;font-size:20px}
+.sw{width:12px;height:12px;border-radius:50%}
+#dots.focus i:not(.on){opacity:.14}
+svg{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .s{fill:var(--soft)}
+svg .n{font:600 22px Georgia,serif}
+#cal{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+.month{display:grid;grid-template-columns:repeat(7,34px);gap:3px;align-content:start}
+.month p{grid-column:1/-1;font-weight:600}
+.day{height:34px;border-radius:6px;font-size:11px;display:grid;place-items:center;border:1px solid var(--line)}
+.scale{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--soft);font-size:13px}
+.scale span{width:150px;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--card),var(--s2))}
+.row{display:grid;grid-template-columns:130px 1fr 150px;gap:12px;align-items:center;padding:7px 0}
+.track{position:relative;height:2px;background:var(--line)}
+.track u{position:absolute;left:0;top:0;height:2px;background:var(--s2);transition:width .45s}
+.track s{position:absolute;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 2px var(--card);transition:left .45s}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.num small{color:var(--soft);display:block}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card.no{border-style:dashed;border-color:var(--bad)}
+.card strong{font:600 28px Georgia,serif}
+.card .tag{font-size:12px;font-weight:600}
+.card .tag::before{content:"\2713  ";color:var(--ok)}
+.card.no .tag::before{content:"\2715  ";color:var(--bad)}
+.card p{font-size:13px;color:var(--soft)}
+.card h3{font-size:14px;text-transform:capitalize}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 11px;border-radius:8px;font-size:13px;opacity:0;z-index:5;max-width:280px}
+details{margin-top:14px}
+.scroll{overflow:auto;max-height:320px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+footer{color:var(--soft);font-size:13px;margin-top:22px}
+@media (max-width:760px){.two{grid-template-columns:1fr}#dots{gap:2px}section{padding:18px}.row{grid-template-columns:96px 1fr 92px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow" id="eyebrow"></p>
+<h1 id="headline"></h1>
+<p class="sub" id="lead"></p>
+<nav class="bar" id="filter" aria-label="Device"></nav>
+
+<section>
+  <h2>1,000 visits, one dot each</h2>
+  <p class="sub">Each dot is coloured by the furthest step that visit reached. Point at a row to isolate it.</p>
+  <div class="two"><div id="dots" aria-hidden="true"></div><ul class="key" id="key"></ul></div>
+</section>
+
+<section>
+  <h2>The narrowing path</h2>
+  <p class="sub">Share of all visits that included each step. The ribbon's height is drawn to scale.</p>
+  <svg id="flow" viewBox="0 0 1000 310" role="img" aria-label="Funnel from all visits to purchase"></svg>
+</section>
+
+<section>
+  <h2>Conversion, day by day</h2>
+  <p class="sub">A stronger blue means a larger share of that day's visits bought something.</p>
+  <div id="cal"></div>
+  <div class="scale">0% <span></span> <b id="max"></b></div>
+</section>
+
+<section>
+  <h2>Where the visits come from</h2>
+  <p class="sub">Conversion rate by country, ordered by number of visits.</p>
+  <div id="countries" style="margin-top:12px"></div>
+</section>
+
+<section>
+  <h2>Can this number be trusted?</h2>
+  <p class="sub" id="trust"></p>
+  <div id="cards"></div>
+  <details><summary>Daily figures as a table</summary><div class="scroll"><table id="table"></table></div></details>
+</section>
+<footer id="foot"></footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, text) => { const n = document.createElement(tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; };
+const svg = (tag, attrs, text) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; };
+const tip = (node, text) => {
+  node.onpointermove = e => { const t = $("tip"); t.textContent = text; t.style.opacity = 1;
+    t.style.left = Math.min(e.clientX + 14, innerWidth - 290) + "px"; t.style.top = e.clientY + 14 + "px"; };
+  node.onpointerleave = () => $("tip").style.opacity = 0; };
+const num = v => Math.round(v).toLocaleString("en-GB");
+const pct = (v, d = 1) => isFinite(v) ? (v * 100).toFixed(d) + "%" : "no data";
+const day = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
+const FIELDS = ["n","viewed","cart","checkout","bought","lostCart","lostCheckout","f0","f1","f2","f3","f4"];
+const sum = rows => { const t = Object.fromEntries(FIELDS.map(f => [f, 0]));
+  rows.forEach(r => FIELDS.forEach((f, i) => t[f] += r[i + 3])); return t; };
+const group = (rows, i) => rows.reduce((m, r) => (m.get(r[i]) || m.set(r[i], []).get(r[i])).push(r) && m, new Map());
+const STAGES = [["f4","Bought","--buy"],["f3","Stopped at checkout","--s3"],["f2","Stopped with a cart","--s2"],
+  ["f1","Only looked at a product","--s1"],["f0","Never opened a product","--none"]];
+let device = "all";
+
+for (let i = 0; i < 1000; i++) $("dots").append(el("i"));
+["all", ...new Set(D.rows.map(r => r[1]))].forEach(d => {
+  const b = el("button", {"data-d": d}, d === "all" ? "All devices" : d);
+  b.onclick = () => { device = d; draw(); }; $("filter").append(b); });
+
+// Largest-remainder rounding, so the dots always add up to exactly 1,000.
+function share(values, size) {
+  const total = values.reduce((a, b) => a + b, 0), raw = values.map(v => v / total * size), out = raw.map(Math.floor);
+  raw.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, size - out.reduce((a, b) => a + b, 0)).forEach(([, i]) => out[i]++);
+  return out;
+}
+
+function draw() {
+  const rows = D.rows.filter(r => device === "all" || r[1] === device), t = sum(rows);
+  [...$("filter").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.d === device));
+  // Buyers are rounded normally so the headline agrees with the conversion rate; the rest fill up to 1,000.
+  const buyers = Math.round(t.f4 / t.n * 1000);
+  const per = [buyers, ...share(STAGES.slice(1).map(s => t[s[0]]), 1000 - buyers)];
+  $("headline").replaceChildren("Out of every 1,000 visits, ", el("em", {}, `${per[0]} end in a purchase.`));
+  $("lead").textContent = `${num(t.n)} visits${device === "all" ? "" : " on " + device}, ${day(D.first)} to ${day(D.last)}. Of those that put something in the cart, ${pct(t.lostCart / t.cart)} left without buying.`;
+
+  const dots = [...$("dots").children]; let at = 0; $("key").replaceChildren();
+  STAGES.forEach(([f, label, colour], s) => {
+    for (let i = 0; i < per[s]; i++, at++) { dots[at].style.background = `var(${colour})`; dots[at].dataset.s = s; }
+    const li = el("li", {tabindex: 0}), sw = el("span", {class: "sw", style: `background:var(${colour})`});
+    li.append(sw, el("span", {}, label), el("b", {}, per[s]));
+    li.onpointerenter = li.onfocus = () => { $("dots").classList.add("focus"); dots.forEach(d => d.classList.toggle("on", d.dataset.s == s)); };
+    li.onpointerleave = li.onblur = () => $("dots").classList.remove("focus");
+    tip(li, `${num(t[f])} visits (${pct(t[f] / t.n)})`); $("key").append(li);
+  });
+
+  const flow = $("flow"); flow.replaceChildren();
+  const steps = [["All visits", t.n], ["Viewed a product", t.viewed], ["Added to cart", t.cart], ["Began checkout", t.checkout], ["Bought", t.bought]];
+  steps.forEach(([label, v], i) => {
+    const x = i * 205, h = Math.max(190 * v / t.n, 2), mid = 185;
+    if (i < 4) { const nh = Math.max(190 * steps[i + 1][1] / t.n, 2), a = x + 34, b = x + 205;
+      flow.append(svg("path", {d: `M${a},${mid-h/2}C${a+90},${mid-h/2} ${b-90},${mid-nh/2} ${b},${mid-nh/2}V${mid+nh/2}C${b-90},${mid+nh/2} ${a+90},${mid+h/2} ${a},${mid+h/2}Z`, fill: "var(--s2)", opacity: .16})); }
+    const bar = svg("rect", {x, y: mid - h / 2, width: 34, height: h, rx: Math.min(4, h / 2), fill: i === 4 ? "var(--buy)" : "var(--s2)"});
+    const hit = svg("rect", {x, y: 80, width: 120, height: 210, fill: "transparent"});
+    tip(hit, `${label}: ${num(v)} visits, ${pct(v / t.n, 2)} of all`);
+    flow.append(bar, svg("text", {x, y: 22, class: "s"}, label), svg("text", {x, y: 50, class: "n"}, pct(v / t.n)), svg("text", {x, y: 70, class: "s"}, num(v)), hit);
+  });
+
+  const days = [...group(rows, 0)].map(([d, r]) => [d, sum(r)]).sort();
+  const max = Math.max(...days.map(([, s]) => s.bought / s.n));
+  $("max").textContent = pct(max); $("cal").replaceChildren(); const months = new Map();
+  days.forEach(([d, s]) => {
+    const date = new Date(d + "T00:00:00Z"), key = d.slice(0, 7);
+    if (!months.has(key)) { const m = el("div", {class: "month"});
+      m.append(el("p", {}, date.toLocaleDateString("en-GB", {month: "long", year: "numeric", timeZone: "UTC"})));
+      "MTWTFSS".split("").forEach(c => m.append(el("span", {style: "text-align:center;color:var(--soft);font-size:11px"}, c)));
+      months.set(key, m); $("cal").append(m); }
+    const rate = s.bought / s.n, k = Math.round(rate / max * 100 || 0);
+    const cell = el("div", {class: "day", style: `background:color-mix(in srgb,var(--s2) ${k}%,var(--card))${k > 55 ? ";color:#fff" : ""}`}, date.getUTCDate());
+    if (date.getUTCDate() === 1) cell.style.gridColumnStart = (date.getUTCDay() + 6) % 7 + 1;
+    tip(cell, `${day(d)}: ${pct(rate, 2)} (${num(s.bought)} of ${num(s.n)} visits)`);
+    months.get(key).append(cell);
+  });
+
+  const byCountry = group(rows, 2);
+  const list = D.countries.filter(c => byCountry.has(c)).map(c => [c, sum(byCountry.get(c))]).sort((a, b) => b[1].n - a[1].n);
+  const top = Math.max(...list.map(([, s]) => s.bought / s.n)) * 1.1;
+  $("countries").replaceChildren(...list.map(([c, s]) => {
+    const r = el("div", {class: "row"}), track = el("div", {class: "track"}), w = s.bought / s.n / top * 100 + "%";
+    track.append(el("u", {style: "width:" + w}), el("s", {style: "left:" + w}));
+    const v = el("div", {class: "num"}, pct(s.bought / s.n, 2)); v.append(el("small", {}, num(s.n) + " visits"));
+    r.append(el("span", {}, c), track, v); return r; }));
+
+  // Users and money cannot be added up from daily rows, so they are not recalculated per device here.
+  const values = {sessions: num(t.n), product_view_rate: pct(t.viewed / t.n), add_to_cart_rate: pct(t.cart / t.n),
+    checkout_rate: pct(t.checkout / t.n), conversion_rate: pct(t.bought / t.n, 2),
+    cart_abandonment_rate: pct(t.lostCart / t.cart), checkout_abandonment_rate: pct(t.lostCheckout / t.checkout)};
+  $("cards").replaceChildren(...D.metrics.filter(m => m.blocked || m.name in values).map(m => {
+    const c = el("article", {class: "card" + (m.blocked ? " no" : "")});
+    c.append(el("span", {class: "tag"}, m.blocked ? "Blocked" : "Certified"), el("h3", {}, m.name.replaceAll("_", " ")),
+      el("strong", {}, m.blocked ? "withheld" : values[m.name]), el("p", {}, m.text)); return c; }));
+
+  const table = $("table"); table.replaceChildren();
+  [["Date","Visits","Viewed","Cart","Checkout","Bought","Conversion"], ...days.map(([d, s]) => [d, num(s.n), num(s.viewed), num(s.cart), num(s.checkout), num(s.bought), pct(s.bought / s.n, 2)])]
+    .forEach((cells, i) => { const tr = el("tr"); cells.forEach(c => tr.append(el(i ? "td" : "th", {}, c))); table.append(tr); });
+}
+
+const c = D.checks, blocked = D.metrics.filter(m => m.blocked).length;
+$("eyebrow").textContent = D.synthetic ? "Trusted Metrics · synthetic sample data" : "Trusted Metrics · Google Merchandise Store public sample";
+$("trust").textContent = blocked
+  ? `${blocked} metrics are withheld. Of ${num(D.orderRows)} order rows, ${num(c.orders_without_id)} have no order id and ${num(c.duplicate_orders)} repeat one, which is above the 5% limit.`
+  : "Every metric passed the data checks.";
+$("foot").textContent = D.synthetic ? "All figures are invented for testing." : "Source: GA4 obfuscated e-commerce sample in BigQuery. Values are altered for privacy and are not the store's exact figures.";
+draw();
+</script>
+</body>
+</html>
