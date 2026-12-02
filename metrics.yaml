@@ -1,0 +1,56 @@
+# The certified metrics. Each one is defined here and nowhere else.
+# "sql" is an aggregate over the view session_facts (one row per clean session).
+metrics:
+  sessions:
+    description: Number of visits.
+    sql: COUNT(*)
+    unit: count
+  users:
+    description: Distinct visitors (browser ids), counted once per period.
+    sql: COUNT(DISTINCT user_id)
+    unit: count
+  product_view_rate:
+    description: Share of sessions that viewed at least one product.
+    sql: AVG(viewed_product)
+    unit: rate
+  add_to_cart_rate:
+    description: Share of all sessions that added something to the cart.
+    sql: AVG(added_to_cart)
+    unit: rate
+  checkout_rate:
+    description: Share of all sessions that started checkout.
+    sql: AVG(began_checkout)
+    unit: rate
+  conversion_rate:
+    description: Share of all sessions with a purchase event.
+    sql: AVG(purchased)
+    unit: rate
+  cart_abandonment_rate:
+    description: Of sessions that added to cart, the share with no purchase in the same session.
+    sql: AVG(CASE WHEN added_to_cart = 1 THEN 1 - purchased END)
+    unit: rate
+  checkout_abandonment_rate:
+    description: Of sessions that started checkout, the share with no purchase in the same session.
+    sql: AVG(CASE WHEN began_checkout = 1 THEN 1 - purchased END)
+    unit: rate
+  orders:
+    description: Number of valid orders (unique order id, revenue present and not negative).
+    sql: SUM(order_count)
+    unit: count
+  revenue:
+    description: Revenue in USD from valid orders. Refunds are not subtracted.
+    sql: SUM(revenue_usd)
+    unit: usd
+  average_order_value:
+    description: Revenue divided by valid orders.
+    sql: SUM(revenue_usd) * 1.0 / NULLIF(SUM(order_count), 0)
+    unit: usd
+  revenue_per_session:
+    description: Revenue divided by all sessions.
+    sql: SUM(revenue_usd) * 1.0 / NULLIF(COUNT(*), 0)
+    unit: usd
+
+dimensions:
+  device: Device category (desktop, mobile, tablet).
+  country: Visitor country.
+  channel: Traffic medium that first brought the user (organic, referral, cpc, ...).
