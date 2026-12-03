@@ -1,7 +1,7 @@
 """Add one model to the 40-question evaluation, continuing from the saved questions.
 Uses a saved GEMINI_API_KEY, or asks for one without showing or saving it.
     python run_model.py [model]
-    python run_model.py --auto    (for the daily Windows task: no prompt, logs to logs/auto_run.log,
+    python run_model.py --auto    (for the daily Windows task: no prompt, logs to logs/auto_run.log, publishes the results,
                                    and once finished reminds you to delete the key)
 """
 import csv
@@ -13,6 +13,7 @@ import sys
 from datetime import datetime
 
 import evaluate
+from publish import publish
 from trusted.db import ROOT
 
 TASK = "TrustedMetricsDaily"
@@ -85,6 +86,13 @@ def run_logged(model, key):
         return log.read()
 
 
+def publish_results(key):
+    problem = publish(secret=key)
+    if problem:
+        notify(problem)
+    return not problem
+
+
 def auto(first):
     total = len(list(evaluate.questions()))
     key = user_variable()
@@ -99,16 +107,19 @@ def auto(first):
             # the daily limit and a busy model are expected ways to stop; tomorrow tries again
             if saved_questions(model) < total and not any(c in output for c in ("HTTP 429", "HTTP 503")):
                 unexpected.append(model)
+        published = publish_results(key)
         if unexpected:
             notify(f"The daily benchmark stopped unexpectedly for {', '.join(unexpected)}. See {LOG}")
         if any(saved_questions(m) < total for m in pending):
             return
+    else:
+        published = publish_results(key)
     if user_variable():
         notify(f"All {total} questions are done.\n\nNOW DELETE YOUR GEMINI KEY:\n"
                "1. Delete it at https://aistudio.google.com/apikey\n"
                "2. Delete GEMINI_API_KEY in 'Edit environment variables for your account'\n\n"
                "This reminder returns daily until the variable is gone.")
-    else:
+    elif published:  # otherwise keep the task, so that publishing is tried again
         remove_task()
 
 

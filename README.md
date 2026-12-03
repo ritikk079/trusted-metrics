@@ -53,7 +53,8 @@ By group, with the fixed prompt (AI writing its own SQL / certified metrics):
 - The certified miss on `gemini-3.1-flash-lite` was "How is the shop doing?", which it answered with a number.
 - These are single runs of two lighter models on 40 questions written for this project.
 - Other models are not finished (`gemini-4-hydrogen` is limited to 20 free requests a day; `gemini-3.5-flash` and
-  `gemini-3.8-flash` were too busy), so they are not compared. `python compare.py` shows every saved run.
+  `gemini-3.8-flash` were too busy), so they are not compared yet. [Progress of every saved run](results/PROGRESS.md)
+  is updated automatically after each daily run.
 
 ## How it works
 
@@ -72,6 +73,7 @@ data/*.csv -> data checks -> clean view -> metrics.yaml -> engine (SQL) -> AI an
 | `evaluate.py` | 40 questions: AI writing its own SQL vs. certified metrics |
 | `run_model.py` | Resumes the evaluation for one more model, using a saved key or a hidden prompt |
 | `compare.py` | One table row per saved evaluation run |
+| `publish.py` | Commits and pushes the result files and the progress table, nothing else |
 | `abtest.py` | Sample size, sample ratio mismatch, confidence interval, plain-language verdict |
 | `export_dashboard.py` | Daily funnel table for Looker Studio |
 | `build_dashboard.py` | Builds `dashboard.html`, a self-contained visual page, from `dashboard_template.html` |

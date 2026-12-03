@@ -17,14 +17,19 @@ def row(model, results, total):
     return "| " + " | ".join(cells) + " |"
 
 
-def main():
-    print("| Model | Questions | SQL: numbers | SQL: refusals | SQL: all "
-          "| Certified: numbers | Certified: refusals | Certified: all |")
-    print("|---" * 8 + "|")
+def table():
+    """The Markdown table of every saved run on the real data."""
+    lines = ["| Model | Questions | SQL: numbers | SQL: refusals | SQL: all "
+             "| Certified: numbers | Certified: refusals | Certified: all |", "|---" * 8 + "|"]
     total = len(list(evaluate.questions()))
     for path in sorted((ROOT / "results").glob("evaluation_real_*.csv")):
         with open(path, newline="", encoding="utf-8") as f:
-            print(row(path.stem.removeprefix("evaluation_real_"), list(csv.DictReader(f)), total))
+            lines.append(row(path.stem.removeprefix("evaluation_real_"), list(csv.DictReader(f)), total))
+    return chr(10).join(lines)
+
+
+def main():
+    print(table())
 
 
 if __name__ == "__main__":
