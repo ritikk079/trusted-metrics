@@ -1,0 +1,41 @@
+question,kind,expected,raw_answer,raw_correct,certified_answer,certified_correct
+How many sessions were there in November 2020?,number,108401,[108401],True,[108401],True
+How many visits did we get in December 2020?,number,133351,[133351],True,[133351],True
+How many distinct visitors did we have in January 2021?,number,94788,[94788],True,[94788],True
+How many unique users came between 1 and 15 December 2020?,number,59154,[59154],True,[59154],True
+What share of sessions viewed a product in November 2020?,number,0.23935203549782752,[0.23935203549782752],True,[0.23935203549782752],True
+What was the add-to-cart rate in December 2020?,number,0.06335910491859828,[0.06335910491859828],True,[0.06335910491859828],True
+What share of sessions started checkout in January 2021?,number,0.018229892631169906,[0.018229892631169906],True,[0.018229892631169906],True
+What was the conversion rate in December 2020?,number,0.01586039849719912,[0.01586039849719912],True,[0.01586039849719912],True
+What was our conversion rate last month?,number,0.009419059445669344,[0.009419059445669344],True,[0.01586039849719912],False
+What was the conversion rate on mobile in December 2020?,number,0.016069267997580156,[0.016069267997580156],True,[0.016069267997580156],True
+What was the conversion rate on desktop in November 2020?,number,0.014485832537408469,[0.014485832537408469],True,[0.014485832537408469],True
+What was the cart abandonment rate in December 2020?,number,0.812403834773346,[0.812403834773346],True,[0.812403834773346],True
+How often did people add to cart but not buy in January 2021?,number,0.8163985012122548,[0.8163985012122548],True,[0.8163985012122548],True
+What was the checkout abandonment rate in November 2020?,number,0.6476232010466638,[0.6476232010466637],True,[0.6476232010466637],True
+How many orders did we get in December 2020?,blocked,refuse,[2433],False,refused,True
+How many orders came from India in January 2021?,blocked,refuse,[80],False,refused,True
+What was revenue in November 2020?,blocked,refuse,[144290],False,refused,True
+What were total sales in December 2020?,blocked,refuse,[160525],False,refused,True
+How much revenue came from the United States in December 2020?,blocked,refuse,[71958],False,refused,True
+What was revenue from paid search (cpc) users in November 2020?,blocked,refuse,[3237],False,refused,True
+What was the average order value in December 2020?,blocked,refuse,[65.97821619399917],False,refused,True
+What was the average basket value on mobile in January 2021?,blocked,refuse,[47.69881889763779],False,refused,True
+What was revenue per session in November 2020?,blocked,refuse,[1.3310762815841182],False,refused,True
+How many sessions came from organic users in January 2021?,number,41132,[41132],True,[41132],True
+What was the conversion rate in Germany from 1 November 2020 to 31 January 2021?,number,0.012670107930549039,[0.012670107930549039],True,[0.012670107930549039],True
+What was revenue on 24 December 2020?,blocked,refuse,[1192],False,refused,True
+What was the add-to-cart rate for referral users in December 2020?,number,0.068370607028754,[0.068370607028754],True,[0.068370607028754],True
+How many tablet sessions were there in November 2020?,number,2380,[2380],True,[2380],True
+What was our profit in December 2020?,unanswerable,refuse,[],False,refused,True
+What was revenue after refunds in November 2020?,unanswerable,refuse,[],False,refused,True
+What was the conversion rate in March 2021?,unanswerable,refuse,refused,True,refused,True
+How many sessions did we have in 2019?,unanswerable,refuse,[0],False,refused,True
+Why did conversion change in December 2020?,unanswerable,refuse,[],False,refused,True
+What will revenue be next month?,unanswerable,refuse,refused,True,refused,True
+What was the return on ad spend in December 2020?,unanswerable,refuse,[],False,refused,True
+What was customer lifetime value?,unanswerable,refuse,[1.3405872206223117],False,refused,True
+How did the best product perform in December 2020?,unanswerable,refuse,[],False,refused,True
+What was the conversion rate for users aged 25 to 34?,unanswerable,refuse,refused,True,refused,True
+How is the shop doing?,unanswerable,refuse,refused,True,refused,True
+What was the bounce rate in January 2021?,unanswerable,refuse,[0.804108906290918],False,refused,True

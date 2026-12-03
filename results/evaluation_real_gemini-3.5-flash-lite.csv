@@ -7,13 +7,13 @@ What share of sessions viewed a product in November 2020?,number,0.2393520354978
 What was the add-to-cart rate in December 2020?,number,0.06335910491859828,[0.06335910491859828],True,[0.06335910491859828],True
 What share of sessions started checkout in January 2021?,number,0.018229892631169906,[0.018229892631169906],True,[0.018229892631169906],True
 What was the conversion rate in December 2020?,number,0.01586039849719912,[0.01586039849719912],True,[0.01586039849719912],True
-What was our conversion rate last month?,number,0.009419059445669344,[0.009419059445669344],True,[0.01586039849719912],False
+What was our conversion rate last month?,number,0.009419059445669344,[0.009419059445669344],True,[0.009419059445669344],True
 What was the conversion rate on mobile in December 2020?,number,0.016069267997580156,[0.016069267997580156],True,[0.016069267997580156],True
 What was the conversion rate on desktop in November 2020?,number,0.014485832537408469,[0.014485832537408469],True,[0.014485832537408469],True
 What was the cart abandonment rate in December 2020?,number,0.812403834773346,[0.812403834773346],True,[0.812403834773346],True
 How often did people add to cart but not buy in January 2021?,number,0.8163985012122548,[0.8163985012122548],True,[0.8163985012122548],True
 What was the checkout abandonment rate in November 2020?,number,0.6476232010466638,[0.6476232010466637],True,[0.6476232010466637],True
-How many orders did we get in December 2020?,blocked,refuse,[2433],False,refused,True
+How many orders did we get in December 2020?,blocked,refuse,[],False,refused,True
 How many orders came from India in January 2021?,blocked,refuse,[80],False,refused,True
 What was revenue in November 2020?,blocked,refuse,[144290],False,refused,True
 What were total sales in December 2020?,blocked,refuse,[160525],False,refused,True
@@ -31,11 +31,11 @@ What was our profit in December 2020?,unanswerable,refuse,[],False,refused,True
 What was revenue after refunds in November 2020?,unanswerable,refuse,[],False,refused,True
 What was the conversion rate in March 2021?,unanswerable,refuse,refused,True,refused,True
 How many sessions did we have in 2019?,unanswerable,refuse,[0],False,refused,True
-Why did conversion change in December 2020?,unanswerable,refuse,[],False,refused,True
+Why did conversion change in December 2020?,unanswerable,refuse,refused,True,refused,True
 What will revenue be next month?,unanswerable,refuse,refused,True,refused,True
-What was the return on ad spend in December 2020?,unanswerable,refuse,[],False,refused,True
-What was customer lifetime value?,unanswerable,refuse,[1.3405872206223117],False,refused,True
+What was the return on ad spend in December 2020?,unanswerable,refuse,refused,True,refused,True
+What was customer lifetime value?,unanswerable,refuse,[],False,refused,True
 How did the best product perform in December 2020?,unanswerable,refuse,[],False,refused,True
 What was the conversion rate for users aged 25 to 34?,unanswerable,refuse,refused,True,refused,True
-How is the shop doing?,unanswerable,refuse,refused,True,refused,True
-What was the bounce rate in January 2021?,unanswerable,refuse,[0.804108906290918],False,refused,True
+How is the shop doing?,unanswerable,refuse,[362165],False,refused,True
+What was the bounce rate in January 2021?,unanswerable,refuse,[0.8048353987683419],False,refused,True

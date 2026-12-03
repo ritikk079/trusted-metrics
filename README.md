@@ -8,7 +8,7 @@
 
 > **Status:** the metrics run on the real (obfuscated) Google Merchandise Store sample, 360,129 sessions from
 > 1 November 2020 to 31 January 2021. Order and revenue metrics are currently **blocked**: 1,241 of 5,692 order rows
-> have no order id or repeat one. The 40-question evaluation has been run once (see Results). The tests use a
+> have no order id or repeat one. The 40-question evaluation has been run on two models (see Results). The tests use a
 > synthetic sample.
 
 ![Dashboard](images/dashboard.png)
@@ -28,22 +28,32 @@ On the real sample, 1.35% of sessions ended in a purchase and 81.2% of sessions 
 
 ## Results
 
-One run of the 40 questions on the real sample with `gemini-3.5-flash-lite`, 2 December 2026:
+40 questions on the real sample, 2 December 2026, one run per row:
 
-| Group | Questions | AI writing its own SQL | Certified metrics |
+| Model | Prompt | AI writing its own SQL | Certified metrics |
 |---|---|---|---|
-| Should give a number | 18 | 18 | 17 |
-| Should refuse: metric blocked by data checks | 10 | 0 | 10 |
-| Should refuse: cannot be answered | 12 | 4 | 12 |
-| **All** | **40** | **22** | **39** |
+| `gemini-3.5-flash-lite` | first | 22/40 | 39/40 |
+| `gemini-3.5-flash-lite` | fixed | 23/40 | 40/40 |
+| `gemini-3.1-flash-lite` | fixed | 20/40 | 39/40 |
 
-- On answerable questions the plain-SQL AI did at least as well. The difference comes from knowing when not to answer.
-- The one certified error: for "last month" the model chose December 2020, although the last full month in the data
-  is January 2021. The number was right for the wrong period.
-- Fixed after the run: the prompt now states the dates of the last full month. Asking that one question again
-  gave January 2021 (0.94%). The table above is the original run; the other 39 were not re-run.
+By group, with the fixed prompt (AI writing its own SQL / certified metrics):
+
+| Group | Questions | `3.5-flash-lite` | `3.1-flash-lite` |
+|---|---|---|---|
+| Should give a number | 18 | 18 / 18 | 18 / 18 |
+| Should refuse: metric blocked by data checks | 10 | 0 / 10 | 0 / 10 |
+| Should refuse: cannot be answered | 12 | 5 / 12 | 2 / 11 |
+
+- On answerable questions both approaches scored the same. The difference comes from knowing when not to answer.
 - The blocked group is not like for like: the engine enforces those refusals and the baseline is not told about them.
-- This is a single run of one lighter model on 40 questions written for this project.
+  Without that group, certified scored 30/30 and 29/30, against 23/30 and 20/30.
+- With the first prompt, the one certified error was "last month": the model chose December 2020, although the last
+  full month in the data is January 2021. The prompt now states those dates. It was fixed after seeing that miss, so
+  the later 40/40 is not a score on unseen questions.
+- The certified miss on `gemini-3.1-flash-lite` was "How is the shop doing?", which it answered with a number.
+- These are single runs of two lighter models on 40 questions written for this project.
+- Other models are not finished (`gemini-4-hydrogen` is limited to 20 free requests a day; `gemini-3.5-flash` and
+  `gemini-3.8-flash` were too busy), so they are not compared. `python compare.py` shows every saved run.
 
 ## How it works
 
@@ -60,6 +70,8 @@ data/*.csv -> data checks -> clean view -> metrics.yaml -> engine (SQL) -> AI an
 | `trusted/gemini.py` | Small Gemini API client (standard library only) |
 | `trusted/reference.py` | The same metrics written again in plain Python, used to check the SQL |
 | `evaluate.py` | 40 questions: AI writing its own SQL vs. certified metrics |
+| `run_model.py` | Resumes the evaluation for one more model, using a saved key or a hidden prompt |
+| `compare.py` | One table row per saved evaluation run |
 | `abtest.py` | Sample size, sample ratio mismatch, confidence interval, plain-language verdict |
 | `export_dashboard.py` | Daily funnel table for Looker Studio |
 | `build_dashboard.py` | Builds `dashboard.html`, a self-contained visual page, from `dashboard_template.html` |
