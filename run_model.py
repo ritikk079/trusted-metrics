@@ -104,8 +104,8 @@ def auto(first):
         unexpected = []
         for model in pending:
             output = run_logged(model, key)
-            # the daily limit and a busy model are expected ways to stop; tomorrow tries again
-            if saved_questions(model) < total and not any(c in output for c in ("HTTP 429", "HTTP 503")):
+            # the daily limit, a busy model and a timeout are expected ways to stop; tomorrow tries again
+            if saved_questions(model) < total and not any(c in output for c in ("HTTP 429", "HTTP 503", "timed out")):
                 unexpected.append(model)
         published = publish_results(key)
         if unexpected:
