@@ -1,3 +1,4 @@
 question,kind,expected,raw_answer,raw_correct,certified_answer,certified_correct
 How many sessions were there in November 2020?,number,108401,[108401],True,[108401],True
 How many visits did we get in December 2020?,number,133351,[133351],True,[133351],True
+How many distinct visitors did we have in January 2021?,number,94788,[94788],True,[94788],True
