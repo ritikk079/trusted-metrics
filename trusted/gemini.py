@@ -89,11 +89,14 @@ class Client:
         request = urllib.request.Request(
             URL.format(self.model), data=json.dumps(body).encode(),
             headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
+        busy = False
         for wait in (10, 30, 60, 120, None):
             try:
                 with self.opener(request, timeout=120) as response:
                     return parse(json.load(response))
             except urllib.error.HTTPError as e:
+                if e.code == 503:  # busy: one more try a minute later, as failures seem to use the daily limit
+                    wait, busy = None if busy or wait is None else 60, True
                 if e.code not in (429, 500, 503) or wait is None:
                     detail = e.read().decode(errors="replace")[:500]
                     raise GeminiError(f"HTTP {e.code} from Gemini: {detail}") from None

@@ -124,6 +124,18 @@ class Tests(unittest.TestCase):
             analyst.ask("?", self.engine, client, log=False)
         self.assertEqual(waits, [10, 30, 60, 120])
 
+    def test_busy_model_is_tried_only_twice(self):
+        tries, waits = [], []
+
+        def busy(request, timeout):
+            tries.append(1)
+            raise urllib.error.HTTPError(request.full_url, 503, "busy", {}, io.BytesIO(b"high demand"))
+
+        client = gemini.Client(key="test", opener=busy, sleep=waits.append)
+        with self.assertRaisesRegex(gemini.GeminiError, "HTTP 503 from Gemini: high demand"):
+            analyst.ask("?", self.engine, client, log=False)
+        self.assertEqual((len(tries), waits), (2, [60]))
+
     def test_forty_questions_have_valid_answer_keys(self):
         items = list(evaluate.questions())
         self.assertEqual(len(items), 40)
