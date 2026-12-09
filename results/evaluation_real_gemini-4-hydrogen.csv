@@ -6,3 +6,5 @@ How many unique users came between 1 and 15 December 2020?,number,59154,[59154],
 What share of sessions viewed a product in November 2020?,number,0.23935203549782752,[0.23935203549782752],True,[0.23935203549782752],True
 What was the add-to-cart rate in December 2020?,number,0.06335910491859828,[],False,[0.06335910491859828],True
 What share of sessions started checkout in January 2021?,number,0.018229892631169906,[0.018229892631169906],True,[0.018229892631169906],True
+What was the conversion rate in December 2020?,number,0.01586039849719912,[0.01586039849719912],True,[0.01586039849719912],True
+What was our conversion rate last month?,number,0.009419059445669344,[],False,[0.009419059445669344],True
