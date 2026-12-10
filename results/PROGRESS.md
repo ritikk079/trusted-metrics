@@ -7,6 +7,6 @@ Generated from the saved runs by `publish.py`. Incomplete runs must not be compa
 | gemini-3.1-flash-lite | 40/40 | 18/18 | 2/22 | 20/40 | 18/18 | 21/22 | 39/40 |
 | gemini-3.5-flash-lite | 40/40 | 18/18 | 5/22 | 23/40 | 18/18 | 22/22 | 40/40 |
 | gemini-3.5-flash-lite_first-prompt | 40/40 | 18/18 | 4/22 | 22/40 | 17/18 | 22/22 | 39/40 |
-| gemini-3.5-flash (incomplete, do not compare) | 7/40 | 5/7 | 0/0 | 5/7 | 7/7 | 0/0 | 7/7 |
+| gemini-3.5-flash (incomplete, do not compare) | 8/40 | 5/8 | 0/0 | 5/8 | 8/8 | 0/0 | 8/8 |
 | gemini-3.8-flash (incomplete, do not compare) | 4/40 | 4/4 | 0/0 | 4/4 | 4/4 | 0/0 | 4/4 |
 | gemini-4-hydrogen (incomplete, do not compare) | 9/40 | 7/9 | 0/0 | 7/9 | 9/9 | 0/0 | 9/9 |
