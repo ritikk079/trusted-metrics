@@ -1,5 +1,7 @@
 # Trusted Metrics: an AI analyst that only answers with certified numbers
 
+**[Watch the launch video](https://ritikk079.github.io/assets/video/metrics.mp4)**
+
 [![tests](https://github.com/ritikk079/trusted-metrics/actions/workflows/tests.yml/badge.svg)](https://github.com/ritikk079/trusted-metrics/actions/workflows/tests.yml)
 
 **[Open the live dashboard](https://ritikk079.github.io/trusted-metrics/dashboard.html)** (runs in your browser, no download needed)
