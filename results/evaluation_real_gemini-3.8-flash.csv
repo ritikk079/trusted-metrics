@@ -3,3 +3,5 @@ How many sessions were there in November 2020?,number,108401,[108401],True,[1084
 How many visits did we get in December 2020?,number,133351,[133351],True,[133351],True
 How many distinct visitors did we have in January 2021?,number,94788,[94788],True,[94788],True
 How many unique users came between 1 and 15 December 2020?,number,59154,[59154],True,[59154],True
+What share of sessions viewed a product in November 2020?,number,0.23935203549782752,[0.23935203549782752],True,[0.23935203549782752],True
+What was the add-to-cart rate in December 2020?,number,0.06335910491859828,[0.063359],True,[0.06335910491859828],True
