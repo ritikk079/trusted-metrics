@@ -1,5 +1,0 @@
-I built an AI analyst that only answers with certified numbers. The model picks one of 12 defined metrics, or it refuses.
-
-I gave it 12 questions that can't be answered from the data. It declined all 12. The same model writing its own SQL declined 5. (One run on gemini-3.5-flash-lite, with questions I wrote.)
-
-Live dashboard: https://ritikk079.github.io/trusted-metrics/dashboard.html
