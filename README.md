@@ -77,7 +77,7 @@ data/*.csv -> data checks -> clean view -> metrics.yaml -> engine (SQL) -> AI an
 | `abtest.py` | Sample size, sample ratio mismatch, confidence interval, plain-language verdict |
 | `export_dashboard.py` | Daily funnel table for Looker Studio |
 | `build_dashboard.py` | Builds `dashboard.html`, a self-contained visual page, from `dashboard_template.html` |
-| `tests.py` | 14 tests, no API key needed |
+| `tests.py` | 15 tests, no API key needed |
 
 ## Run it (PowerShell)
 
