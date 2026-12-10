@@ -149,7 +149,7 @@ Charts: funnel (sessions, viewed, cart, checkout, purchase), conversion by day, 
 
 ## Limits
 
-- The sample data is invented. Its numbers say nothing about a real shop.
+- The synthetic sample used by the tests is invented. Its numbers say nothing about a real shop.
 - The real GA4 sample is obfuscated by Google and covers about three months.
 - No refund, cost or ad-spend metrics.
 - `channel` is the medium that first brought the user, not the medium of each visit.
