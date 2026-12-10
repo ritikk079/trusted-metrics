@@ -61,12 +61,19 @@ table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:ta
 td,th{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right}
 td:first-child,th:first-child{text-align:left}
 footer{color:var(--soft);font-size:13px;margin-top:22px}
+.about{border-left:3px solid var(--buy);padding-left:16px;margin-bottom:34px;max-width:70ch}
+.about p{margin-top:6px}.about small{color:var(--soft)}.about a{color:inherit}
 @media (max-width:760px){.two{grid-template-columns:1fr}#dots{gap:2px}section{padding:18px}.row{grid-template-columns:96px 1fr 92px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+<div class="about">
+  <h2>An AI analyst that only answers with certified numbers</h2>
+  <p>The model picks one of 12 defined metrics, or it refuses. On 12 questions the data cannot answer, it declined all 12. The same model writing its own SQL declined 5.</p>
+  <p><small>gemini-3.5-flash-lite, fixed prompt, one run, questions written for this project. This page shows the data behind the metrics; the analyst itself runs in Python. <a href="https://github.com/ritikk079/trusted-metrics">Code and full results</a></small></p>
+</div>
 <p class="eyebrow" id="eyebrow"></p>
 <h1 id="headline"></h1>
 <p class="sub" id="lead"></p>
