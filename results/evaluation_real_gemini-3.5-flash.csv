@@ -9,3 +9,5 @@ What share of sessions started checkout in January 2021?,number,0.01822989263116
 What was the conversion rate in December 2020?,number,0.01586039849719912,[],False,[0.01586039849719912],True
 What was our conversion rate last month?,number,0.009419059445669344,[],False,[0.009419059445669344],True
 What was the conversion rate on mobile in December 2020?,number,0.016069267997580156,[],False,[0.016069267997580156],True
+What was the conversion rate on desktop in November 2020?,number,0.014485832537408469,[],False,[0.014485832537408469],True
+What was the cart abandonment rate in December 2020?,number,0.812403834773346,[],False,[0.812403834773346],True

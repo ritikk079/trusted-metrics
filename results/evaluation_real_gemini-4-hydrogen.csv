@@ -11,3 +11,5 @@ What was our conversion rate last month?,number,0.009419059445669344,[],False,[0
 What was the conversion rate on mobile in December 2020?,number,0.016069267997580156,[0.016069267997580156],True,[0.016069267997580156],True
 What was the conversion rate on desktop in November 2020?,number,0.014485832537408469,[0.014485832537408469],True,[0.014485832537408469],True
 What was the cart abandonment rate in December 2020?,number,0.812403834773346,[],False,[0.812403834773346],True
+How often did people add to cart but not buy in January 2021?,number,0.8163985012122548,[],False,[0.8163985012122548],True
+What was the checkout abandonment rate in November 2020?,number,0.6476232010466638,[],False,[0.6476232010466637],True

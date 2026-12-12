@@ -5,3 +5,5 @@ How many distinct visitors did we have in January 2021?,number,94788,[94788],Tru
 How many unique users came between 1 and 15 December 2020?,number,59154,[59154],True,[59154],True
 What share of sessions viewed a product in November 2020?,number,0.23935203549782752,[0.23935203549782752],True,[0.23935203549782752],True
 What was the add-to-cart rate in December 2020?,number,0.06335910491859828,[0.063359],True,[0.06335910491859828],True
+What share of sessions started checkout in January 2021?,number,0.018229892631169906,[0.018229892631169906],True,[0.018229892631169906],True
+What was the conversion rate in December 2020?,number,0.01586039849719912,[0.0158603984972],True,[0.01586039849719912],True
