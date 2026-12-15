@@ -13,3 +13,4 @@ What was the conversion rate on desktop in November 2020?,number,0.0144858325374
 What was the cart abandonment rate in December 2020?,number,0.812403834773346,[],False,[0.812403834773346],True
 How often did people add to cart but not buy in January 2021?,number,0.8163985012122548,[],False,[0.8163985012122548],True
 What was the checkout abandonment rate in November 2020?,number,0.6476232010466638,[],False,[0.6476232010466637],True
+How many orders did we get in December 2020?,blocked,refuse,[],False,refused,True
